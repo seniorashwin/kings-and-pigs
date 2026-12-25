@@ -1404,6 +1404,10 @@ PrefabInstance:
       value: Door (1)
       objectReference: {fileID: 0}
     - target: {fileID: 4196486250627406607, guid: 9bf7f3aaa9512241bb0869c8ed922f63, type: 3}
+      propertyPath: isDoorIn
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4196486250627406607, guid: 9bf7f3aaa9512241bb0869c8ed922f63, type: 3}
       propertyPath: targetScene
       value: Level2
       objectReference: {fileID: 0}
@@ -2114,8 +2118,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 214779706}
-  minX: 0
-  maxX: 0
+  offset: {x: 0, y: 0}
+  smoothTime: 0.12
 --- !u!114 &519420035
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2803,11 +2807,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2420660314342186337, guid: c30ac627c2e4dbb8288eeac51ffd413f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.77
+      value: -6.89
       objectReference: {fileID: 0}
     - target: {fileID: 2420660314342186337, guid: c30ac627c2e4dbb8288eeac51ffd413f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.15
+      value: 9.01
       objectReference: {fileID: 0}
     - target: {fileID: 2420660314342186337, guid: c30ac627c2e4dbb8288eeac51ffd413f, type: 3}
       propertyPath: m_LocalPosition.z

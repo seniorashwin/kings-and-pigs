@@ -17,22 +17,24 @@ public class DoorTransition : MonoBehaviour
 
     void Start()
     {
-        // DoorOut: play opening automatically when scene loads
-        if (!isDoorIn)
-            anim.SetTrigger("open");
+        if (isDoorIn) return;
+
+        anim.SetTrigger("open");
+        PlayerController pc = FindFirstObjectByType<PlayerController>();
+        if (pc != null) pc.LockForDoor(false);
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (activated) return;
+        if (activated || !isDoorIn) return;
         if (!other.CompareTag("Player")) return;
-
-        activated = true;
+        if (string.IsNullOrEmpty(targetScene)) return;
 
         PlayerController pc = other.GetComponent<PlayerController>();
-        if (pc != null)
-            pc.OnDeath(); // reuse death-style hard lock (no input)
+        if (pc == null || pc.IsDead || pc.IsLocked) return;
 
+        activated = true;
+        pc.LockForDoor(true);
         anim.SetTrigger("open");
     }
 
@@ -41,13 +43,16 @@ public class DoorTransition : MonoBehaviour
     // Call at END of opening_Door (DoorIn)
     public void OnDoorOpened()
     {
-        if (isDoorIn)
+        if (isDoorIn && !string.IsNullOrEmpty(targetScene))
             SceneManager.LoadScene(targetScene);
     }
 
     // Call at END of closing_Door (DoorOut)
     public void OnDoorClosed()
     {
-        // DoorOut finished, give control back if needed later
+        if (isDoorIn) return;
+
+        PlayerController pc = FindFirstObjectByType<PlayerController>();
+        if (pc != null) pc.UnlockFromDoor();
     }
 }

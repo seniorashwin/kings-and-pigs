@@ -11,13 +11,13 @@ public class PlayerDetector : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
-            enemy.OnPlayerEnter();
+        if (enemy == null || !other.CompareTag("Player")) return;
+        enemy.OnPlayerEnter();
     }
 
     void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
-            enemy.OnPlayerExit();
+        if (enemy == null || !other.CompareTag("Player")) return;
+        enemy.OnPlayerExit();
     }
 }

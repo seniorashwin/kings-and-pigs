@@ -10,8 +10,8 @@ public static class PlayerAnim
     public const string Attack = "player_Attack";
     public const string Hit =  "player_Hit";
     public const string Dead = "player_Dead";
-    public const string DoorIn = "player_DoorIn";
-    public const string DoorOut = "player_DoorOut";
+    public const string DoorIn = "player_Doorin";
+    public const string DoorOut = "player_Doorout";
     
 }
 
